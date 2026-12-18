@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 type Props={label:string;value:string;change?:string;trend?:"up"|"down"|"flat";icon:LucideIcon;caption?:string;sparkline?:number[];tone?:"teal"|"blue"|"amber"|"rose";detail?:ReactNode};
