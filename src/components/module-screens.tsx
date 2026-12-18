@@ -1,5 +1,3 @@
-"use client";
-
 export { AnalyticsScreen } from "@/components/analytics/analytics-screen";
 export { DashboardScreen, RoleDashboardScreen, ManagerDashboardScreen } from "@/components/dashboard/dashboard-screen";
 export { LoginScreen } from "@/components/auth/login-screen";
