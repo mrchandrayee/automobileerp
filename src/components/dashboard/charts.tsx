@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 
-function TrendChart({ values = [28, 37, 32, 54, 46, 63, 52, 72, 61, 82, 70, 91] }: { values?: number[] }) {
+export function TrendChart({ values = [28, 37, 32, 54, 46, 63, 52, 72, 61, 82, 70, 91] }: { values?: number[] }) {
   const width = 620;
   const height = 180;
   const left = 34;
@@ -61,7 +61,7 @@ function TrendChart({ values = [28, 37, 32, 54, 46, 63, 52, 72, 61, 82, 70, 91] 
   );
 }
 
-function DashboardTrendChart() {
+export function DashboardTrendChart() {
   const sales = [45, 52, 48, 62, 55, 68];
   const service = [28, 32, 35, 42, 38, 45];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
@@ -91,7 +91,7 @@ function DashboardTrendChart() {
   );
 }
 
-function MonthlyPerformanceChart() {
+export function MonthlyPerformanceChart() {
   const sales = [45, 52, 48, 61, 54, 68];
   const service = [28, 32, 35, 42, 38, 45];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
