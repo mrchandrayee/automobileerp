@@ -1,0 +1,11 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Command, CornerDownLeft, Search } from "lucide-react";
+export type CommandItem={id:string;label:string;description?:string;group?:string;keywords?:string;onSelect:()=>void};
+export function CommandPalette({open,onClose,items,placeholder="Search actions and pages…"}:{open:boolean;onClose:()=>void;items:CommandItem[];placeholder?:string}){
+ const [query,setQuery]=useState("");const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
+ const filtered=useMemo(()=>{const q=query.toLowerCase().trim();return items.filter(x=>!q||[x.label,x.description,x.group,x.keywords].join(" ").toLowerCase().includes(q))},[items,query]);
+ useEffect(()=>{if(!open)return;setQuery("");setActive(0);input.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();if(e.key==="ArrowDown"){e.preventDefault();setActive(v=>Math.min(v+1,filtered.length-1))}if(e.key==="ArrowUp"){e.preventDefault();setActive(v=>Math.max(0,v-1))}if(e.key==="Enter"&&filtered[active]){filtered[active].onSelect();onClose()}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[open,onClose,filtered,active]);
+ if(!open)return null;
+ return <div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><section className="command-palette" role="dialog" aria-modal="true" aria-label="Command palette"><div className="command-palette__search"><Search size={18}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} placeholder={placeholder}/><kbd>ESC</kbd></div><div className="command-palette__results">{filtered.length?filtered.map((item,i)=><button type="button" key={item.id} className={i===active?"is-active":""} onMouseEnter={()=>setActive(i)} onClick={()=>{item.onSelect();onClose()}}><span><small>{item.group??"QUICK ACTION"}</small><strong>{item.label}</strong>{item.description&&<em>{item.description}</em>}</span>{i===active&&<CornerDownLeft size={15}/>}</button>):<p className="command-palette__empty">No matching actions found.</p>}</div><footer><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Select</span><span><kbd>esc</kbd> Close</span><Command size={14}/></footer></section></div>;
+}
