@@ -1,8 +1,9 @@
 "use client";
+import { useEffect } from "react";
 import { AlertTriangle, ArrowDown, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-function ConfirmDialog({
+export function ConfirmDialog({
   title,
   description,
   confirmLabel = "Delete record",
