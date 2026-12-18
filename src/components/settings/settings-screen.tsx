@@ -1,10 +1,10 @@
 "use client";
 export interface WorkspaceSettings { businessName: string; weeklySummary: boolean; serviceReminders: boolean; }
+export type WorkspaceSettings = { businessName: string; weeklySummary: boolean; serviceReminders: boolean };
 type ToastMessage = { text: string; kind?: "success" | "error" };
 import { useState } from "react";
 import { Building2, Check, ChevronDown, Download, RotateCcw, ShieldCheck, ToggleLeft } from "lucide-react";
 import { PageHeading } from "@/components/layout/page-heading";
-import { Button } from "@/components/ui/button";
 
 export function SettingsScreen({
   settings,
