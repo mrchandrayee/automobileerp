@@ -1,17 +1,13 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, Edit3, Plus, Search, Trash2 } from "lucide-react";
 import { DemoRecord, FormField, formatDate, formatMoney, ModuleDefinition, statusOptionsFor } from "@/lib/demo-data";
-import { useEffect } from "react";
-import { useEffect } from "react";
 import { PageHeading } from "@/components/layout/page-heading";
 import { EmptyState } from "@/components/data/empty-state";
 import { RecordDialog } from "@/components/data/record-dialog";
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog";
 import { StatusPill } from "@/components/data/status-pill";
 import { Button } from "@/components/ui/button";
-import { SearchInput } from "@/components/ui/search-input";
-import { DataTable } from "@/components/ui/data-table";
 import { SummaryCard } from "@/components/dashboard/summary-card";
 
 function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
