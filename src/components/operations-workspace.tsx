@@ -556,6 +556,9 @@ export function OperationsWorkspace({ pathname }: { pathname: string }) {
         />
       </aside>
       <div className="main-column">
+      {role === "Sales" ? (
+        <div className="workspace-role-note"><ShieldCheck size={14}/> Sales workspace · customer follow-ups and bookings</div>
+      ) : null}
         <header className="topbar">
           <div className="topbar-left">
             <button
