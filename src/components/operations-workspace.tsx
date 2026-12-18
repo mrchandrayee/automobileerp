@@ -62,7 +62,7 @@ const defaultSettings: WorkspaceSettings = {
 const recordKeys = Object.keys(initialRecords) as RecordKey[];
 const roles: Role[] = ["Admin", "Manager", "Sales", "Bank Agent", "Insurance Agent", "Technician"];
 const roleNavigation: Record<Role, string[]> = {
-  Admin: ["/", "/leads", "/sales", "/customers", "/inventory", "/settings", "/help"],
+  Admin: navigation.flatMap((group) => group.items.map((item) => item.route)),
   Manager: navigation.flatMap((group) => group.items.map((item) => item.route)),
   Sales: ["/", "/leads", "/sales", "/customers", "/inventory", "/settings", "/help"],
   Technician: ["/", "/service", "/service/history", "/service/warranty", "/settings", "/help"],\n  "Bank Agent": ["/", "/loans", "/settings", "/help"],\n  "Insurance Agent": ["/", "/insurance", "/settings", "/help"],
@@ -219,6 +219,8 @@ function AppNavigation({
             {[
               { label: "Customers", href: "/customers", icon: UsersRound },
               { label: "Vehicle Inventory", href: "/inventory", icon: CarFront },
+              { label: "Loan Applications", href: "/loans", icon: ShieldCheck },
+              { label: "Insurance", href: "/insurance", icon: ShieldCheck },
             ].map((item) => {
               const Icon = item.icon;
               const active = currentPath === item.href;
@@ -480,11 +482,11 @@ export function OperationsWorkspace({ pathname }: { pathname: string }) {
     (module) => module.route === pathname,
   );
   const isKnownPath =
-    pathname === "/" ||
-    pathname === "/settings" ||
-    pathname === "/help" ||
-    pathname === "/analytics" ||
-    Boolean(definition?.key)) && (pathname === "/login" || allowedRoutes.has(pathname));
+    (pathname === "/" ||
+      pathname === "/settings" ||
+      pathname === "/help" ||
+      pathname === "/analytics" ||
+      Boolean(definition?.key)) && allowedRoutes.has(pathname);
 
   let screen: ReactNode;
   if (pathname === "/") {
