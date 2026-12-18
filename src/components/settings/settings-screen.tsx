@@ -1,5 +1,4 @@
 "use client";
-import type { ReactNode } from "react";
 export interface WorkspaceSettings { businessName: string; weeklySummary: boolean; serviceReminders: boolean; }
 type ToastMessage = { text: string; kind?: "success" | "error" };
 import { useState } from "react";
@@ -7,7 +6,7 @@ import { Building2, Check, ChevronDown, Download, RotateCcw, ShieldCheck, Toggle
 import { PageHeading } from "@/components/layout/page-heading";
 import { Button } from "@/components/ui/button";
 
-export export function SettingsScreen({
+export function SettingsScreen({
   settings,
   onChange,
   onSave,
