@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUpRight, Download, Edit3, Plus, Search, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, Edit3, Plus, Search, Trash2, ChevronLeft, ChevronRight, Clock3, BellRing, Check } from "lucide-react";
 import { DemoRecord, FormField, formatDate, formatMoney, ModuleDefinition, statusOptionsFor } from "@/lib/demo-data";
 import { PageHeading } from "@/components/layout/page-heading";
 import { EmptyState } from "@/components/data/empty-state";
@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/feedback/confirm-dialog";
 import { StatusPill } from "@/components/data/status-pill";
 import { SummaryCard } from "@/components/dashboard/summary-card";
 type ToastMessage = { text: string; kind?: "success" | "error" };
+const pageSize = 10;
 
 export function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
   const value = record[key];
@@ -124,7 +125,7 @@ export function RecordsScreen({
         title={definition.title}
         description={definition.description}
         action={
-          <Button className="button" type="button" onClick={startCreate}>
+          <button className="button" type="button" onClick={startCreate}>
             <Plus size={15} />
             {isService ? "New appointment" : `Add ${definition.singular}`}
           </button>
