@@ -47,12 +47,12 @@ import { HelpScreen } from "@/components/help/help-screen";
 import { SettingsScreen } from "@/components/settings/settings-screen";
 import type { WorkspaceSettings } from "@/components/settings/settings-screen";
 
-const dataStorageKey = "axleops-demo-records-v1";
-const settingsStorageKey = "axleops-demo-settings-v1";
-const roleStorageKey = "axleops-demo-role-v1";
+const dataStorageKey = "iapfsai-demo-records-v1";
+const settingsStorageKey = "iapfsai-demo-settings-v1";
+const roleStorageKey = "iapfsai-demo-role-v1";
 
 const defaultSettings: WorkspaceSettings = {
-  businessName: "Northline Motors",
+  businessName: "IAPFSAI",
   weeklySummary: true,
   serviceReminders: true,
 };
@@ -156,8 +156,8 @@ function AppNavigation({
       <div className="brand-lockup">
         <span className="brand-mark"><CarFront size={20} strokeWidth={2} /></span>
         <div>
-          <div className="brand-name">AxleOps</div>
-          <span className="brand-caption">{businessName || "Operations workspace"}</span>
+          <div className="brand-name">IAPFSAI</div>
+          <span className="brand-caption">{businessName || "IAPFSAI workspace"}</span>
         </div>
         <button className="sidebar-close" type="button" onClick={onNavigate} aria-label="Close navigation">
           <X size={17} />
@@ -618,7 +618,7 @@ export function OperationsWorkspace({ pathname }: { pathname: string }) {
           ) : null}
           {screen}
           <footer className="login-footnote">
-            AxleOps is an independent frontend demo · no source-product services are connected
+            IAPFSAI is an IAPFSAI frontend demo · no source-product services are connected
             <Link href="/help" className="text-button" style={{ marginLeft: 8 }}>
               Demo notes <ArrowUpRight size={12} />
             </Link>
