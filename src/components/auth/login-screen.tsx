@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, ContactRound, Gauge, ShieldCheck, UsersRound, Wrench, CircleDollarSign } from "lucide-react";
 import { Role } from "@/lib/demo-data";
 
-export function LoginScreen({
+export export function LoginScreen({
   onChooseRole,
 }: {
   onChooseRole: (role: Role) => void;
