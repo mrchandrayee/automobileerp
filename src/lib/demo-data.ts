@@ -27,7 +27,11 @@ export type RecordKey =
   | "marketing"
   | "payments"
   | "dealers"
-  | "users";
+  | "users"
+  | "loans"
+  | "insurance"
+  | "bookings"
+  | "documents";
 
 export interface DemoRecord {
   id: string;
@@ -44,7 +48,7 @@ export interface DemoRecord {
 }
 
 export type RecordCollections = Record<RecordKey, DemoRecord[]>;
-export type Role = "Admin" | "Manager" | "Sales" | "Technician";
+export type Role = "Admin" | "Manager" | "Sales" | "Technician" | "Bank Agent" | "Insurance Agent";
 
 export interface FormField {
   key: keyof Omit<DemoRecord, "id">;
@@ -354,6 +358,93 @@ export const modules: ModuleDefinition[] = [
     statuses: ["Paid", "Pending", "Overdue", "Refunded"],
     fields: fields.payment,
     searchPlaceholder: "Search payments...",
+  },
+  {
+    route: "/loans",
+    key: "loans",
+    title: "Loan Applications",
+    description: "Review customer finance applications, lender decisions and disbursement progress.",
+    icon: CircleDollarSign,
+    singular: "loan application",
+    columns: ["name", "contact", "vehicle", "amount", "status"],
+    statuses: ["New", "Documents Pending", "Submitted", "Under Review", "Approved", "Rejected", "Disbursed"],
+    fields: [
+      { key: "name", label: "Applicant name", type: "text", required: true },
+      { key: "contact", label: "Customer contact", type: "text" },
+      { key: "phone", label: "Phone number", type: "tel" },
+      { key: "vehicle", label: "Vehicle / booking reference", type: "text", required: true },
+      { key: "amount", label: "Loan amount (INR)", type: "number", required: true },
+      { key: "category", label: "Lender / bank", type: "text" },
+      { key: "status", label: "Application status", type: "select", options: ["New", "Documents Pending", "Submitted", "Under Review", "Approved", "Rejected", "Disbursed"] },
+      { key: "date", label: "Next follow-up", type: "date" },
+      { key: "dealer", label: "Assigned bank agent", type: "text" },
+      { key: "details", label: "Document checklist / notes", type: "textarea" },
+    ],
+  },
+  {
+    route: "/insurance",
+    key: "insurance",
+    title: "Insurance Applications",
+    description: "Track insurer quotations, policy issuance and vehicle coverage.",
+    icon: ShieldCheck,
+    singular: "insurance application",
+    columns: ["name", "contact", "vehicle", "amount", "status"],
+    statuses: ["Quote Requested", "Quote Received", "Customer Approval", "Payment Pending", "Policy Issued", "Cancelled"],
+    fields: [
+      { key: "name", label: "Customer name", type: "text", required: true },
+      { key: "contact", label: "Customer contact", type: "text" },
+      { key: "phone", label: "Phone number", type: "tel" },
+      { key: "vehicle", label: "Vehicle / registration", type: "text", required: true },
+      { key: "amount", label: "Premium (INR)", type: "number" },
+      { key: "category", label: "Insurer / plan", type: "text" },
+      { key: "status", label: "Policy status", type: "select", options: ["Quote Requested", "Quote Received", "Customer Approval", "Payment Pending", "Policy Issued", "Cancelled"] },
+      { key: "date", label: "Renewal / follow-up date", type: "date" },
+      { key: "dealer", label: "Assigned insurance agent", type: "text" },
+      { key: "details", label: "Coverage / policy notes", type: "textarea" },
+    ],
+  },
+  {
+    route: "/bookings",
+    key: "bookings",
+    title: "Bookings & Delivery",
+    description: "Track vehicle reservations, deposits, approvals and handover readiness.",
+    icon: CarFront,
+    singular: "booking",
+    columns: ["name", "contact", "vehicle", "amount", "status"],
+    statuses: ["Enquiry", "Reserved", "Deposit Pending", "Booked", "Ready for Delivery", "Delivered", "Cancelled"],
+    fields: [
+      { key: "name", label: "Customer name", type: "text", required: true },
+      { key: "contact", label: "Customer contact", type: "text" },
+      { key: "phone", label: "Phone number", type: "tel" },
+      { key: "vehicle", label: "Vehicle / VIN", type: "text", required: true },
+      { key: "amount", label: "Booking / down payment (INR)", type: "number" },
+      { key: "category", label: "Booking type", type: "select", options: ["New vehicle", "Pre-owned", "Fleet"] },
+      { key: "status", label: "Delivery stage", type: "select", options: ["Enquiry", "Reserved", "Deposit Pending", "Booked", "Ready for Delivery", "Delivered", "Cancelled"] },
+      { key: "date", label: "Expected delivery date", type: "date" },
+      { key: "dealer", label: "Sales owner", type: "text" },
+      { key: "details", label: "Payment / handover checklist", type: "textarea" },
+    ],
+  },
+  {
+    route: "/documents",
+    key: "documents",
+    title: "Document Centre",
+    description: "Track KYC, finance, insurance and delivery document requirements.",
+    icon: ClipboardList,
+    singular: "document record",
+    columns: ["name", "category", "contact", "date", "status"],
+    statuses: ["Required", "Uploaded", "Under Review", "Verified", "Rejected", "Expired"],
+    fields: [
+      { key: "name", label: "Document / customer", type: "text", required: true },
+      { key: "category", label: "Document type", type: "select", options: ["Aadhaar", "PAN", "Address Proof", "Bank Statement", "Salary Slip", "Driving Licence", "RC", "Insurance", "Loan Sanction", "Delivery Form"] },
+      { key: "contact", label: "Related application / customer", type: "text" },
+      { key: "phone", label: "Owner / contact", type: "text" },
+      { key: "vehicle", label: "Vehicle / booking reference", type: "text" },
+      { key: "status", label: "Verification status", type: "select", options: ["Required", "Uploaded", "Under Review", "Verified", "Rejected", "Expired"] },
+      { key: "date", label: "Received / expiry date", type: "date" },
+      { key: "dealer", label: "Reviewed by", type: "text" },
+      { key: "details", label: "Checklist / review notes (demo only; no files uploaded)", type: "textarea" },
+    ],
   },
   {
     route: "/analytics",
@@ -1166,6 +1257,22 @@ export const initialRecords: RecordCollections = {
       details: "Local demo administrator",
     },
   ],
+  loans: [
+    { id: "loan-1001", name: "Aarav Mehta", category: "HDFC Bank", status: "Under Review", date: "2026-12-20", amount: 850000, contact: "aarav.mehta@example.test", phone: "+91 98765 43210", vehicle: "SUV booking · BK-1042", dealer: "Rohit Sharma", details: "PAN and salary slips received; bank statement pending." },
+    { id: "loan-1002", name: "Priya Nair", category: "ICICI Bank", status: "Approved", date: "2026-12-19", amount: 620000, contact: "priya.nair@example.test", phone: "+91 98765 43211", vehicle: "Sedan booking · BK-1043", dealer: "Anil Kumar", details: "Sanction letter received; awaiting disbursement." },
+  ],
+  insurance: [
+    { id: "ins-2001", name: "Aarav Mehta", category: "Comprehensive · HDFC ERGO", status: "Quote Received", date: "2026-12-21", amount: 28500, contact: "aarav.mehta@example.test", phone: "+91 98765 43210", vehicle: "SUV · Chassis pending", dealer: "Neha Verma", details: "Two quotations received; customer decision pending." },
+    { id: "ins-2002", name: "Priya Nair", category: "Zero Dep · ICICI Lombard", status: "Policy Issued", date: "2027-12-18", amount: 19800, contact: "priya.nair@example.test", phone: "+91 98765 43211", vehicle: "Sedan · KA-03-MH-2045", dealer: "Neha Verma", details: "Demo policy record; verify insurer integration before real use." },
+  ],
+  bookings: [
+    { id: "book-3001", name: "Aarav Mehta", category: "New vehicle", status: "Deposit Pending", date: "2026-12-22", amount: 50000, contact: "aarav.mehta@example.test", phone: "+91 98765 43210", vehicle: "SUV · Booking BK-1042", dealer: "Rohit Sharma", details: "Token received; balance down payment pending. Delivery slot not confirmed." },
+    { id: "book-3002", name: "Priya Nair", category: "New vehicle", status: "Ready for Delivery", date: "2026-12-20", amount: 75000, contact: "priya.nair@example.test", phone: "+91 98765 43211", vehicle: "Sedan · Booking BK-1043", dealer: "Anil Kumar", details: "Finance approved; insurance issued; final PDI checklist pending." },
+  ],
+  documents: [
+    { id: "doc-4001", name: "Aarav Mehta · PAN Card", category: "PAN", status: "Verified", date: "2026-12-16", amount: 0, contact: "Loan BK-1042", phone: "+91 98765 43210", vehicle: "SUV · BK-1042", dealer: "Bank Desk", details: "Demo verification status only. No actual file is stored." },
+    { id: "doc-4002", name: "Aarav Mehta · Bank Statement", category: "Bank Statement", status: "Required", date: "2026-12-20", amount: 0, contact: "Loan BK-1042", phone: "+91 98765 43210", vehicle: "SUV · BK-1042", dealer: "Bank Desk", details: "Awaiting customer upload; no upload service connected." },
+  ],
 };
 
 export const emptyRecord = (): Omit<DemoRecord, "id"> => ({
@@ -1184,7 +1291,7 @@ export const emptyRecord = (): Omit<DemoRecord, "id"> => ({
 export const formatMoney = (amount: number): string =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(amount);
 

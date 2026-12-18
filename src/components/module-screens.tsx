@@ -60,9 +60,9 @@ interface ToastMessage {
 const pageSize = 5;
 
 const moneyShort = (value: number): string =>
-  new Intl.NumberFormat("en-US", {
+  new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value);
@@ -1534,6 +1534,8 @@ export function LoginScreen({
     { name: "Manager", icon: UsersRound },
     { name: "Sales", icon: ContactRound },
     { name: "Technician", icon: Wrench },
+    { name: "Bank Agent", icon: CircleDollarSign },
+    { name: "Insurance Agent", icon: ShieldCheck },
   ];
 
   return (
@@ -1587,7 +1589,7 @@ export function LoginScreen({
           ))}
         </div>
         <p className="login-footnote">
-          Demo roles change the local dashboard view and navigation. No credentials are sent and no account or permissions are created.
+          Choose a demo workspace to preview the relevant dealership, bank or insurance workflow. This is a local prototype; no real authentication or server-side permissions are enabled.
         </p>
       </section>
     </main>
