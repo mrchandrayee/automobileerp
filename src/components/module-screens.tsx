@@ -1533,7 +1533,9 @@ export function LoginScreen({
     { name: "Admin", icon: ShieldCheck },
     { name: "Manager", icon: UsersRound },
     { name: "Sales", icon: ContactRound },
-    { name: "Technician", icon: Wrench },\n    { name: "Bank Agent", icon: CircleDollarSign },\n    { name: "Insurance Agent", icon: ShieldCheck },
+    { name: "Technician", icon: Wrench },
+    { name: "Bank Agent", icon: CircleDollarSign },
+    { name: "Insurance Agent", icon: ShieldCheck },
   ];
 
   return (
