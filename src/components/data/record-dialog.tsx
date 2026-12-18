@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
-function RecordDialog({
+export function RecordDialog({
   record,
   definition,
   onClose,
@@ -88,7 +88,7 @@ function RecordDialog({
   );
 }
 
-function FormInput({
+export function FormInput({
   field,
   value,
   onChange,
