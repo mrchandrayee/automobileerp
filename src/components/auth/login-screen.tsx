@@ -30,8 +30,8 @@ export function LoginScreen({
         <div className="login-brand">
           <span className="brand-mark"><Gauge size={19} /></span>
           <div>
-            <div className="brand-name">AxleOps</div>
-            <span className="brand-caption">Dealership workspace</span>
+            <div className="brand-name">IAPFSAI</div>
+            <span className="brand-caption">Business operations platform</span>
           </div>
         </div>
         <div className="login-heading">
