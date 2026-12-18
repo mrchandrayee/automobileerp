@@ -10,7 +10,7 @@ import { StatusPill } from "@/components/data/status-pill";
 import { Button } from "@/components/ui/button";
 import { SummaryCard } from "@/components/dashboard/summary-card";
 
-function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
+export function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
   const value = record[key];
   if (key === "amount") return formatMoney(Number(value) || 0);
   if (key === "date") return formatDate(String(value ?? ""));
@@ -318,7 +318,7 @@ export function RecordsScreen({
   );
 }
 
-function columnLabel(key: keyof DemoRecord): string {
+export function columnLabel(key: keyof DemoRecord): string {
   const labels: Partial<Record<keyof DemoRecord, string>> = {
     name: "Name",
     category: "Type",
