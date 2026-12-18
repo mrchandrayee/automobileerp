@@ -1,7 +1,8 @@
 "use client";
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
-function SummaryCard({
+export function SummaryCard({
   label,
   value,
   note,
@@ -10,7 +11,7 @@ function SummaryCard({
 }: {
   label: string;
   value: string;
-  note: React.ReactNode;
+  note: ReactNode;
   icon: LucideIcon;
   tone?: "gold" | "blue" | "red";
 }) {
