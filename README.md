@@ -1,29 +1,39 @@
-# AxleOps
+# AxleOps — Dealership CRM Demo
 
-AxleOps is an independent, responsive Next.js frontend recreation for automotive dealership and workshop operations. It uses original demo branding and local sample data; it is not connected to the reference product or its services.
+An independent automotive dealership CRM prototype for reviewing lead-to-delivery and after-sales workflows.
+
+## Demo access
+Open `/login` and choose one of these demo roles:
+- Admin
+- Manager
+- Sales
+- Bank Agent
+- Insurance Agent
+- Technician
+
+Role selection previews a role-specific workspace and navigation. It is a demo role switch, **not production authentication**.
+
+## Included workflows
+- Leads, sales pipeline, customers and vehicle inventory
+- Test-drive / service appointments, service history and warranty
+- Payments, dealer records, users and analytics
+- Loan applications: lender, requested amount, documents/checklist, status and follow-up
+- Insurance applications: insurer/plan, premium, quotation, customer approval and policy status
 
 ## Run locally
-
 ```bash
 npm install
 npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). Use the demo role choices on `/login` to enter. The email/password form is intentionally not connected to authentication.
+``
+Open http://localhost:3000/login.
 
 ## Checks
-
 ```bash
 npm run lint
 npm run typecheck
 npm run build
 npm run check
-```
+``
 
-## Routes and audit
-
-The public reference audit, route inventory, feature matrix, and inferred entities are in [`replica/recon.md`](./replica/recon.md) and [`replica/features.csv`](./replica/features.csv). Architecture assumptions are in [`replica/architecture.md`](./replica/architecture.md); known gaps are in [`replica/limitations.md`](./replica/limitations.md).
-
-## Demo behavior
-
-Choose an Admin, Manager, Sales, or Technician demo role to see a distinct local dashboard and role-specific navigation. The dashboards summarize administration, dealership operations, sales, or workshop work using the same editable sample workspace. Create, edit, and delete records, search and filter lists, paginate, and navigate across the included modules. Changes are saved to this browser's local storage. Settings can restore the original sample data. Role selection does not enforce permissions, and no records are sent to a server.
+## Demo limitations
+This is a client-facing interactive prototype using sample records saved in browser local storage. It does not provide server-backed multi-tenant data, real login/password authentication, enforced role permissions, document upload/storage, bank/CIBIL APIs, insurer APIs, telephony, payment processing, RTO/Vahan integrations, or production notifications. Do not enter real customer or financial data. These capabilities require a separately scoped backend and authorized provider integrations.
