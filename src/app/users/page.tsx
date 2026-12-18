@@ -1,5 +1,5 @@
 import { OperationsWorkspace } from "@/components/operations-workspace";
 
-export default function ModulePage() {
-  return <OperationsWorkspace pathname={"/users"} />;
+export default function UsersPage() {
+  return <OperationsWorkspace pathname="/users" />;
 }
