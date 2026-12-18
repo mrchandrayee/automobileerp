@@ -1,7 +1,7 @@
 "use client";
-import { Search } from "lucide-react";
+import { FileText } from "lucide-react";
 
-function EmptyState({ title, description }: { title: string; description: string }) {
+export function EmptyState({ title, description }: { title: string; description: string }) {
   return (
     <div className="empty-state">
       <div>
