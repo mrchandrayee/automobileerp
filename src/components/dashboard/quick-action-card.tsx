@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
 export function QuickActionCard({title,description,icon:Icon,onClick,tone="teal",badge}:{title:string;description:string;icon:LucideIcon;onClick:()=>void;tone?:"teal"|"blue"|"amber"|"rose";badge?:string}){
