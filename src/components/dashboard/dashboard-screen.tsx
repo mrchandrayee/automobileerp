@@ -64,7 +64,7 @@ export function DashboardScreen({
   role: Role;
 }) {
   if (role === "Manager") return <ManagerDashboardScreen records={records} />;
-  if (role === "Admin" || role === "Sales" || role === "Technician") {
+  if (role === "Admin" || role === "Sales" || role === "Technician" || role === "Bank Agent" || role === "Insurance Agent") {
     return <RoleDashboardScreen records={records} role={role} />;
   }
   return <ReferenceDashboardScreen records={records} />;
