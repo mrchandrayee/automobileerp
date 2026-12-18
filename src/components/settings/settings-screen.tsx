@@ -1,5 +1,4 @@
 "use client";
-export interface WorkspaceSettings { businessName: string; weeklySummary: boolean; serviceReminders: boolean; }
 export type WorkspaceSettings = { businessName: string; weeklySummary: boolean; serviceReminders: boolean };
 type ToastMessage = { text: string; kind?: "success" | "error" };
 import { useState } from "react";
