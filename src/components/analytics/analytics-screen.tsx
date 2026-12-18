@@ -1,8 +1,7 @@
 "use client";
-import { useMemo } from "react";
 import { ArrowUpRight, BarChart3, BadgeDollarSign, CarFront, CircleDollarSign, UsersRound, Wrench } from "lucide-react";
 import { formatMoney, RecordCollections } from "@/lib/demo-data";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { PageHeading } from "@/components/layout/page-heading";
 import { SummaryCard } from "@/components/dashboard/summary-card";
 import { DashboardTrendChart } from "@/components/dashboard/charts";
