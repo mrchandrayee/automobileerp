@@ -60,12 +60,12 @@ const defaultSettings: WorkspaceSettings = {
 };
 
 const recordKeys = Object.keys(initialRecords) as RecordKey[];
-const roles: Role[] = ["Admin", "Manager", "Sales", "Technician"];
+const roles: Role[] = ["Admin", "Manager", "Sales", "Bank Agent", "Insurance Agent", "Technician"];
 const roleNavigation: Record<Role, string[]> = {
   Admin: ["/", "/leads", "/sales", "/customers", "/inventory", "/settings", "/help"],
   Manager: navigation.flatMap((group) => group.items.map((item) => item.route)),
   Sales: ["/", "/leads", "/sales", "/customers", "/inventory", "/settings", "/help"],
-  Technician: ["/", "/service", "/service/history", "/service/warranty", "/settings", "/help"],
+  Technician: ["/", "/service", "/service/history", "/service/warranty", "/settings", "/help"],\n  "Bank Agent": ["/", "/loans", "/settings", "/help"],\n  "Insurance Agent": ["/", "/insurance", "/settings", "/help"],
 };
 
 function isDemoRecord(value: unknown): value is DemoRecord {
@@ -484,7 +484,7 @@ export function OperationsWorkspace({ pathname }: { pathname: string }) {
     pathname === "/settings" ||
     pathname === "/help" ||
     pathname === "/analytics" ||
-    Boolean(definition?.key);
+    Boolean(definition?.key)) && (pathname === "/login" || allowedRoutes.has(pathname));
 
   let screen: ReactNode;
   if (pathname === "/") {
