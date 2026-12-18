@@ -39,15 +39,12 @@ import {
   RecordKey,
   Role,
 } from "@/lib/demo-data";
-import {
-  AnalyticsScreen,
-  DashboardScreen,
-  HelpScreen,
-  LoginScreen,
-  RecordsScreen,
-  SettingsScreen,
-  WorkspaceSettings,
-} from "@/components/module-screens";
+import { AnalyticsScreen } from "@/components/analytics/analytics-screen";
+import { LoginScreen } from "@/components/auth/login-screen";
+import { DashboardScreen } from "@/components/dashboard/dashboard-screen";
+import { RecordsScreen } from "@/components/data/records-screen";
+import { HelpScreen } from "@/components/help/help-screen";
+import { SettingsScreen, WorkspaceSettings } from "@/components/settings/settings-screen";
 
 const dataStorageKey = "axleops-demo-records-v1";
 const settingsStorageKey = "axleops-demo-settings-v1";
