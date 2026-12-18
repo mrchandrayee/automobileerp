@@ -65,7 +65,9 @@ const roleNavigation: Record<Role, string[]> = {
   Admin: navigation.flatMap((group) => group.items.map((item) => item.route)),
   Manager: navigation.flatMap((group) => group.items.map((item) => item.route)),
   Sales: ["/", "/leads", "/sales", "/customers", "/inventory", "/bookings", "/documents", "/settings", "/help"],
-  Technician: ["/", "/service", "/service/history", "/service/warranty", "/settings", "/help"],\n  "Bank Agent": ["/", "/loans", "/documents", "/settings", "/help"],\n  "Insurance Agent": ["/", "/insurance", "/documents", "/settings", "/help"],
+  Technician: ["/", "/service", "/service/history", "/service/warranty", "/settings", "/help"],
+  "Bank Agent": ["/", "/loans", "/documents", "/settings", "/help"],
+  "Insurance Agent": ["/", "/insurance", "/documents", "/settings", "/help"],
 };
 
 function isDemoRecord(value: unknown): value is DemoRecord {
