@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AxleOps | Automotive Dealership Operations",
-    template: "%s | AxleOps",
+    default: "IAPFSAI | Automotive Dealership Operations",
+    template: "%s | IAPFSAI",
   },
-  description: "An IAPFSAI-designed automotive dealership CRM and operations demonstration covering customer journeys, bookings, finance coordination, insurance, payments and delivery readiness.",
-  applicationName: "AxleOps",
+  description: "IAPFSAI automotive dealership CRM and operations platform demonstration covering customer journeys, bookings, finance coordination, insurance, payments and delivery readiness.",
+  applicationName: "IAPFSAI",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
