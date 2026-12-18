@@ -1,7 +1,6 @@
 "use client";
 import { useEffect } from "react";
 import { AlertTriangle, ArrowDown, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export function ConfirmDialog({
   title,
