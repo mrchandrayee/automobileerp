@@ -2,10 +2,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDown, Check, ChevronDown, X } from "lucide-react";
 import { DemoRecord, emptyRecord, FormField, formatDate, formatMoney, statusOptionsFor, ModuleDefinition } from "@/lib/demo-data";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 
 export function RecordDialog({
   record,
