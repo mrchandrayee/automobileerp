@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 
-function PageHeading({
+export function PageHeading({
   title,
   description,
   action,
