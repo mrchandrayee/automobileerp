@@ -7,8 +7,8 @@ import { EmptyState } from "@/components/data/empty-state";
 import { RecordDialog } from "@/components/data/record-dialog";
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog";
 import { StatusPill } from "@/components/data/status-pill";
-import { Button } from "@/components/ui/button";
 import { SummaryCard } from "@/components/dashboard/summary-card";
+type ToastMessage = { text: string; kind?: "success" | "error" };
 
 export function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
   const value = record[key];
