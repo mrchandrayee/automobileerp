@@ -1,0 +1,5 @@
+import type { ReactNode } from "react";
+import { CarFront, Gauge } from "lucide-react";
+export function VehicleStatusCard({name,variant,registration,status,meta,progress,footer}:{name:string;variant?:string;registration:string;status:string;meta?:ReactNode;progress?:number;footer?:ReactNode}){
+ return <article className="vehicle-status-card"><div className="vehicle-status-card__visual"><CarFront size={32}/><span>{variant??"Vehicle overview"}</span></div><div className="vehicle-status-card__body"><div className="vehicle-status-card__title"><div><h3>{name}</h3><small>{registration}</small></div><span className="vehicle-status-card__status">{status}</span></div>{meta&&<div className="vehicle-status-card__meta">{meta}</div>}{progress!==undefined&&<div className="vehicle-status-card__progress"><span><Gauge size={13}/> Delivery readiness</span><b>{Math.max(0,Math.min(100,progress))}%</b><i><em style={{width:`${Math.max(0,Math.min(100,progress))}%`}}/></i></div>}{footer&&<footer>{footer}</footer>}</div></article>;
+}
