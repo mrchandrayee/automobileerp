@@ -44,7 +44,8 @@ import { LoginScreen } from "@/components/auth/login-screen";
 import { DashboardScreen } from "@/components/dashboard/dashboard-screen";
 import { RecordsScreen } from "@/components/data/records-screen";
 import { HelpScreen } from "@/components/help/help-screen";
-import { SettingsScreen, WorkspaceSettings } from "@/components/settings/settings-screen";
+import { SettingsScreen } from "@/components/settings/settings-screen";
+import type { WorkspaceSettings } from "@/components/settings/settings-screen";
 
 const dataStorageKey = "axleops-demo-records-v1";
 const settingsStorageKey = "axleops-demo-settings-v1";
@@ -422,6 +423,7 @@ export function OperationsWorkspace({ pathname }: { pathname: string }) {
   };
 
   const currentTitle = getTitle(pathname);
+  const allowedRoutes = new Set(roleNavigation[role]);
 
   const chooseRole = (selectedRole: Role) => {
     setRole(selectedRole);
