@@ -1212,6 +1212,14 @@ export const initialRecords: RecordCollections = {
       details: "Local demo administrator",
     },
   ],
+  loans: [
+    { id: "loan-1001", name: "Aarav Mehta", category: "HDFC Bank", status: "Under Review", date: "2026-12-20", amount: 850000, contact: "aarav.mehta@example.test", phone: "+91 98765 43210", vehicle: "SUV booking · BK-1042", dealer: "Rohit Sharma", details: "PAN and salary slips received; bank statement pending." },
+    { id: "loan-1002", name: "Priya Nair", category: "ICICI Bank", status: "Approved", date: "2026-12-19", amount: 620000, contact: "priya.nair@example.test", phone: "+91 98765 43211", vehicle: "Sedan booking · BK-1043", dealer: "Anil Kumar", details: "Sanction letter received; awaiting disbursement." },
+  ],
+  insurance: [
+    { id: "ins-2001", name: "Aarav Mehta", category: "Comprehensive · HDFC ERGO", status: "Quote Received", date: "2026-12-21", amount: 28500, contact: "aarav.mehta@example.test", phone: "+91 98765 43210", vehicle: "SUV · Chassis pending", dealer: "Neha Verma", details: "Two quotations received; customer decision pending." },
+    { id: "ins-2002", name: "Priya Nair", category: "Zero Dep · ICICI Lombard", status: "Policy Issued", date: "2027-12-18", amount: 19800, contact: "priya.nair@example.test", phone: "+91 98765 43211", vehicle: "Sedan · KA-03-MH-2045", dealer: "Neha Verma", details: "Demo policy record; verify insurer integration before real use." },
+  ],
 };
 
 export const emptyRecord = (): Omit<DemoRecord, "id"> => ({
