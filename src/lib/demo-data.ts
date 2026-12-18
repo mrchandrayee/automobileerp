@@ -27,7 +27,9 @@ export type RecordKey =
   | "marketing"
   | "payments"
   | "dealers"
-  | "users";
+  | "users"
+  | "loans"
+  | "insurance";
 
 export interface DemoRecord {
   id: string;
@@ -44,7 +46,7 @@ export interface DemoRecord {
 }
 
 export type RecordCollections = Record<RecordKey, DemoRecord[]>;
-export type Role = "Admin" | "Manager" | "Sales" | "Technician";
+export type Role = "Admin" | "Manager" | "Sales" | "Technician" | "Bank Agent" | "Insurance Agent";
 
 export interface FormField {
   key: keyof Omit<DemoRecord, "id">;
@@ -354,6 +356,50 @@ export const modules: ModuleDefinition[] = [
     statuses: ["Paid", "Pending", "Overdue", "Refunded"],
     fields: fields.payment,
     searchPlaceholder: "Search payments...",
+  },
+  {
+    route: "/loans",
+    key: "loans",
+    title: "Loan Applications",
+    description: "Review customer finance applications, lender decisions and disbursement progress.",
+    icon: CircleDollarSign,
+    singular: "loan application",
+    columns: ["name", "contact", "vehicle", "amount", "status"],
+    statuses: ["New", "Documents Pending", "Submitted", "Under Review", "Approved", "Rejected", "Disbursed"],
+    fields: [
+      { key: "name", label: "Applicant name", type: "text", required: true },
+      { key: "contact", label: "Customer contact", type: "text" },
+      { key: "phone", label: "Phone number", type: "tel" },
+      { key: "vehicle", label: "Vehicle / booking reference", type: "text", required: true },
+      { key: "amount", label: "Loan amount (INR)", type: "number", required: true },
+      { key: "category", label: "Lender / bank", type: "text" },
+      { key: "status", label: "Application status", type: "select", options: ["New", "Documents Pending", "Submitted", "Under Review", "Approved", "Rejected", "Disbursed"] },
+      { key: "date", label: "Next follow-up", type: "date" },
+      { key: "dealer", label: "Assigned bank agent", type: "text" },
+      { key: "details", label: "Document checklist / notes", type: "textarea" },
+    ],
+  },
+  {
+    route: "/insurance",
+    key: "insurance",
+    title: "Insurance Applications",
+    description: "Track insurer quotations, policy issuance and vehicle coverage.",
+    icon: ShieldCheck,
+    singular: "insurance application",
+    columns: ["name", "contact", "vehicle", "amount", "status"],
+    statuses: ["Quote Requested", "Quote Received", "Customer Approval", "Payment Pending", "Policy Issued", "Cancelled"],
+    fields: [
+      { key: "name", label: "Customer name", type: "text", required: true },
+      { key: "contact", label: "Customer contact", type: "text" },
+      { key: "phone", label: "Phone number", type: "tel" },
+      { key: "vehicle", label: "Vehicle / registration", type: "text", required: true },
+      { key: "amount", label: "Premium (INR)", type: "number" },
+      { key: "category", label: "Insurer / plan", type: "text" },
+      { key: "status", label: "Policy status", type: "select", options: ["Quote Requested", "Quote Received", "Customer Approval", "Payment Pending", "Policy Issued", "Cancelled"] },
+      { key: "date", label: "Renewal / follow-up date", type: "date" },
+      { key: "dealer", label: "Assigned insurance agent", type: "text" },
+      { key: "details", label: "Coverage / policy notes", type: "textarea" },
+    ],
   },
   {
     route: "/analytics",
@@ -1184,7 +1230,7 @@ export const emptyRecord = (): Omit<DemoRecord, "id"> => ({
 export const formatMoney = (amount: number): string =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(amount);
 
