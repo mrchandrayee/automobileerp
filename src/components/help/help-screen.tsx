@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookOpenText, ChevronDown, CircleHelp, Mail, ShieldCheck, UsersRound, Wrench } from "lucide-react";
 import { PageHeading } from "@/components/layout/page-heading";
 
-export export function HelpScreen() {
+export function HelpScreen() {
   const [openQuestion, setOpenQuestion] = useState(0);
   const questions = [
     {
