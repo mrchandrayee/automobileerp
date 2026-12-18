@@ -2,6 +2,8 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, Edit3, Plus, Search, Trash2 } from "lucide-react";
 import { DemoRecord, FormField, formatDate, formatMoney, ModuleDefinition, statusOptionsFor } from "@/lib/demo-data";
+import { useEffect } from "react";
+import { useEffect } from "react";
 import { PageHeading } from "@/components/layout/page-heading";
 import { EmptyState } from "@/components/data/empty-state";
 import { RecordDialog } from "@/components/data/record-dialog";
@@ -10,6 +12,7 @@ import { StatusPill } from "@/components/data/status-pill";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { DataTable } from "@/components/ui/data-table";
+import { SummaryCard } from "@/components/dashboard/summary-card";
 
 function formatCell(record: DemoRecord, key: keyof DemoRecord): string {
   const value = record[key];
@@ -125,7 +128,7 @@ export function RecordsScreen({
         title={definition.title}
         description={definition.description}
         action={
-          <button className="button" type="button" onClick={startCreate}>
+          <Button className="button" type="button" onClick={startCreate}>
             <Plus size={15} />
             {isService ? "New appointment" : `Add ${definition.singular}`}
           </button>
@@ -143,7 +146,7 @@ export function RecordsScreen({
       <section className="table-card" aria-label={`${definition.title} records`}>
         <div className="table-toolbar">
           <div className="toolbar-filters">
-            <label className="search-field">
+            <label className="ui-search">
               <Search size={15} />
               <input
                 value={query}
