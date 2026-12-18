@@ -1,9 +1,9 @@
-# AxleOps — Dealership CRM Demo
+# IAPFSAI — Automotive Dealership Operations Platform
 
-An independent automotive dealership CRM prototype for reviewing lead-to-delivery and after-sales workflows.
+An IAPFSAI automotive dealership operations platform demo for reviewing lead-to-delivery and after-sales workflows.
 
 ## Demo access
-Open `/login` and choose one of these demo roles:
+Open `/login` and choose one of the available demo roles:
 - Admin
 - Manager
 - Sales
@@ -36,4 +36,9 @@ npm run check
 ``
 
 ## Demo limitations
-This is a client-facing interactive prototype using sample records saved in browser local storage. It does not provide server-backed multi-tenant data, real login/password authentication, enforced role permissions, document upload/storage, bank/CIBIL APIs, insurer APIs, telephony, payment processing, RTO/Vahan integrations, or production notifications. Do not enter real customer or financial data. These capabilities require a separately scoped backend and authorized provider integrations.
+This is an IAPFSAI interactive prototype using sample records saved in browser local storage. It does not provide server-backed multi-tenant data, real login/password authentication, enforced role permissions, document upload/storage, bank/CIBIL APIs, insurer APIs, telephony, payment processing, RTO/Vahan integrations, or production notifications. Do not enter real customer or financial data.
+
+## Ownership
+Designed and developed by IAPFSAI Technologies Private Limited.
+
+Copyright © 2026 IAPFSAI Technologies Private Limited. All rights reserved. These capabilities require a separately scoped backend and authorized provider integrations.
